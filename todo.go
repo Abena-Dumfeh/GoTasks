@@ -110,3 +110,8 @@ func printtasks(taskItems []UserInput) { //prints the list of tasks
 
 	}
 }
+
+func deleteTasks(taskItems []UserInput, index int) []UserInput {
+	//this function returns a new slice without the deleted item
+	return append(taskItems[:index], taskItems[index+1:]...)
+}
