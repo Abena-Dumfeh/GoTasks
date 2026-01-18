@@ -1,17 +1,17 @@
 package main // This file is part of the runnable Go program (the entry-point package)
 
-import ( // Import the packages (tools) we need
-	"bufio"   // Lets us read full lines of text from the keyboard (including spaces)
-	"fmt"     // Lets us print messages to the terminal
-	"os"      // Gives access to OS features like the keyboard input (os.Stdin)
-	"strconv" // Converts strings to numbers (e.g., "3" -> 3)
-	"strings" // Helps clean and manipulate strings (e.g., remove spaces/newlines)
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
 )
 
-func main() { // main() is the first function that runs when you start the program
+func main() {
 
 	// Load existing tasks from tasks.json into a slice (taskItems)
-	taskItems, err := loadTasksFromFile() // Call your function that reads tasks.json and returns (tasks, error)
+	taskItems, err := loadTasksFromFile()
 
 	if err != nil { // If something went wrong while loading...
 		fmt.Println("Error loading tasks:", err) // Print the error message
@@ -31,8 +31,8 @@ func main() { // main() is the first function that runs when you start the progr
 		fmt.Println("5) Exit")                     // Option 5
 		fmt.Print("Choose an option from 1 - 5: ") // Ask the user for a choice (Print keeps cursor on same line)
 
-		choice, _ := reader.ReadString('\n') // Read what the user types until they press Enter (ignore error for now)
-		choice = strings.TrimSpace(choice)   // Remove extra spaces and the ending newline (\n)
+		choice, _ := reader.ReadString('\n')
+		choice = strings.TrimSpace(choice) // Remove extra spaces and the ending newline (\n)
 
 		switch choice { // Decide what to do based on the user's menu choice
 
